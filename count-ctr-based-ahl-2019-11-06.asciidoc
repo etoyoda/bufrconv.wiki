@@ -1,0 +1,82 @@
+発信センターベースのヘッダ国名設定をして、実際の通報数はどんな感じになるか調べてみました。
+
+- オーストラリア、セネガル、オランダ、カナダは地点数が多く毎時通報をしている。地点ベース国名設定にしたら、近隣国に変わるものがいくらかあるかもしれないが大勢は自国のデータ。
+- XX は特定国に集中する傾向はある。
+
+....
+$ ruby bufr2synop -oFMT=IA2,FILE=z.synop.txt obsbf-2019-11-06.tar
+$ grep '^S..... RJXX ' z.synop.txt | awk '{print $1}' | sed 's/^S./S[IMN]/' | sort | uniq -c | sort -r
+   1232 S[IMN]AU99
+   1124 S[IMN]SN99
+    866 S[IMN]NL99
+    802 S[IMN]CN99
+    529 S[IMN]XX99
+    506 S[IMN]NO99
+    443 S[IMN]BZ99
+    404 S[IMN]AA99
+    393 S[IMN]RA99
+    356 S[IMN]RS99
+    351 S[IMN]RL99
+    308 S[IMN]RO99
+    221 S[IMN]TH99
+    205 S[IMN]UK99
+    174 S[IMN]SP99
+    170 S[IMN]FI99
+    162 S[IMN]DN99
+    143 S[IMN]IN99
+    140 S[IMN]AL99
+    125 S[IMN]OS99
+    118 S[IMN]PO99
+     98 S[IMN]CI99
+     84 S[IMN]LV99
+     83 S[IMN]IE99
+     82 S[IMN]MC99
+     77 S[IMN]ID99
+     71 S[IMN]RH99
+     71 S[IMN]IY99
+     56 S[IMN]NZ99
+     56 S[IMN]BW99
+     55 S[IMN]PL99
+     53 S[IMN]EO99
+     48 S[IMN]QB99
+     42 S[IMN]YG99
+     39 S[IMN]GR99
+     32 S[IMN]MK99
+     31 S[IMN]UR99
+     31 S[IMN]KO99
+     29 S[IMN]SD99
+     29 S[IMN]IL99
+     27 S[IMN]MO99
+     27 S[IMN]IS99
+     26 S[IMN]BX99
+     25 S[IMN]ZA99
+     24 S[IMN]CZ99
+     23 S[IMN]PR99
+     23 S[IMN]PK99
+     23 S[IMN]LJ99
+     19 S[IMN]US99
+     19 S[IMN]MX99
+     17 S[IMN]PH99
+     16 S[IMN]KR99
+     15 S[IMN]LT99
+     11 S[IMN]KN99
+     10 S[IMN]CY99
+     10 S[IMN]CH99
+      9 S[IMN]VN99
+      9 S[IMN]SW99
+      9 S[IMN]FJ99
+      8 S[IMN]JP99
+      8 S[IMN]HU99
+      8 S[IMN]HK99
+      8 S[IMN]BM99
+      7 S[IMN]SR99
+      7 S[IMN]MV99
+      7 S[IMN]MJ99
+      6 S[IMN]BY99
+      4 S[IMN]MA99
+      4 S[IMN]BR99
+      3 S[IMN]TN99
+      2 S[IMN]BT99
+      1 S[IMN]ZM99
+      1 S[IMN]LA99
+....
