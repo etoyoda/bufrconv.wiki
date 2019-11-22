@@ -3,6 +3,8 @@
 - オーストラリア、セネガル、オランダ、カナダは地点数が多く毎時通報をしている。地点ベース国名設定にしたら、近隣国に変わるものがいくらかあるかもしれないが大勢は自国のデータ。
 - XX は特定国に集中する傾向はある。
 
+(2019-11-22追記) 地点ベースのヘッダ国名設定がされるようになったので比較: https://github.com/etoyoda/bufrconv/wiki/count-station-based-synop-ahl-2019-11-06
+
 ....
 $ ruby bufr2synop -oFMT=IA2,FILE=z.synop.txt obsbf-2019-11-06.tar
 $ grep '^S..... RJXX ' z.synop.txt | awk '{print $1}' | sed 's/^S./S[IMN]/' | sort | uniq -c | sort -r
