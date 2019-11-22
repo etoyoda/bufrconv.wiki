@@ -1,7 +1,10 @@
 地点ベースのヘッダ生成ができるようになったので性能をチェックします。
 
 - 入力 obsbf-2019-11-06.tar
-- 使用バージョン https://github.com/etoyoda/bufrconv/commit/1b1b84d7bd3a59a7fd3a5cefe3601bf5c2e4aa02 
+- 使用バージョン https://github.com/etoyoda/bufrconv/commit/1b1b84d7bd3a59a7fd3a5cefe3601bf5c2e4aa02[1b1b84d] (2019-11-22朝)
+- 想定比較対象 https://github.com/etoyoda/bufrconv/wiki/count-ctr-based-synop-ahl-2019-11-06
+
+通報内容を反映することにより、XXや、近隣国の通報を代行している国のヘッダが減って、これまでに出なかったヘッダが出ています。
 
 ----
 $ grep '^S..... RJXX ' z.synop.txt | awk '{print $1}' | sed 's/^S./S[IMN]/' | sort | uniq -c | sort -r
