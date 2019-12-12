@@ -28,10 +28,13 @@ bufrdump.rb -f obsbf-2019-12-10.tar を sort して分類してみた。
 |001002|WMO station number|10|整数|
 |001006|Aircraft flight number|64 = 8x8|文字列|
 |001007|Satellite identifier|10|符号表|
-|001008|x|x|x|
-|001010|x|x|x|
-|001011|x|x|x|
-|001101|x|x|x|
-|001102|x|x|x|
-|00125x|x|x|x|
+|001008|Aircraft registration number or other identification|64 = 8x8|文字列|
+|001010|Stationary buoy platform identifier|64 = 8x8|文字列|
+|001011|Ship or mobile land station idenfier|72 = 9x8|文字列|
+|001101|State identifier|10|符号表|
+|001102|National station number|30|整数|
+|00125|WIGOS identifier series|4|整数|
+|00126|WIGOS issuer of identifier|16|整数|
+|00127|WIGOS issue number|16|整数|
+|00128|WIGOS local identifier|128 = 16x8|文字列|
 
